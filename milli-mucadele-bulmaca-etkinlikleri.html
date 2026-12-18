@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millî Mücadele — Bulmaca Etkinlikleri | 4. Sınıf Sosyal Bilgiler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c1121f;--red-d:#8d0b14;--cream:#fff8ec;--gold:#f2b632;--navy:#1d2b4f;--ink:#24211d;--green:#15a34a;--wrong:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Baloo 2","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--cream);
+  background-image:radial-gradient(circle at 10% 10%,rgba(193,18,31,.07) 0 120px,transparent 121px),radial-gradient(circle at 92% 85%,rgba(242,182,50,.15) 0 160px,transparent 161px);overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:none}
+.screen{display:none;min-height:100vh;padding:18px 22px 28px}
+.screen.active{display:block}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.flag{width:58px;height:40px;background:var(--red);border-radius:6px;position:relative;box-shadow:0 3px 0 var(--red-d)}
+.flag:before{content:"";position:absolute;left:12px;top:8px;width:24px;height:24px;border-radius:50%;background:#fff}
+.flag:after{content:"";position:absolute;left:18px;top:11px;width:19px;height:19px;border-radius:50%;background:var(--red)}
+.flag i{position:absolute;left:36px;top:15px;width:10px;height:10px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.brand h1{font-size:1.6rem;line-height:1;color:var(--red-d)}
+.brand small{display:block;font-size:.95rem;color:#6b5f52;font-weight:500}
+.tbtn{background:#fff;border:2px solid #e8dccb;border-radius:12px;padding:8px 14px;font-size:1rem;font-weight:700;color:var(--navy)}
+.tbtn:hover{background:#fff3e0}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#fff;border:3px solid #eadcc6;border-radius:14px;padding:4px 14px;font-weight:800;font-size:1.2rem}
+.stat span{color:var(--red)}
+.hero{max-width:1100px;margin:10px auto 0;text-align:center}
+.hero h2{font-size:clamp(2.2rem,5vw,3.6rem);color:var(--red);line-height:1.05;text-shadow:0 3px 0 #f4d9b5}
+.hero p{font-size:1.3rem;color:#5b5045;margin:8px 0 22px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:0 auto}
+.mode{background:#fff;border-radius:22px;padding:22px 18px;border:3px solid #f0e2cd;box-shadow:0 6px 0 #ead6b8;text-align:left;transition:.15s}
+.mode:hover{transform:translateY(-4px);border-color:var(--gold)}
+.mode .ic{font-size:2.6rem}
+.mode h3{font-size:1.55rem;color:var(--navy);margin:4px 0}
+.mode p{font-size:1.05rem;color:#5e554b;line-height:1.35}
+.mode .go{margin-top:12px;display:inline-block;background:var(--red);color:#fff;border-radius:12px;padding:6px 16px;font-weight:800;font-size:1.1rem;box-shadow:0 4px 0 var(--red-d)}
+.namebox{max-width:1100px;margin:22px auto 0;background:#fff;border-radius:22px;border:3px solid #f0e2cd;padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.namebox label{font-weight:800;font-size:1.2rem;color:var(--navy)}
+.namebox input{font-family:inherit;font-size:1.2rem;font-weight:700;padding:8px 12px;border-radius:12px;border:3px solid #e3d3bb;min-width:260px}
+.panel{background:#fff;border-radius:24px;border:3px solid #f0e2cd;padding:20px 22px;box-shadow:0 6px 0 #ead6b8;max-width:1180px;margin:0 auto}
+.bigbtn{background:var(--red);color:#fff;font-size:1.35rem;font-weight:800;padding:10px 26px;border-radius:16px;box-shadow:0 6px 0 var(--red-d)}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--red-d)}
+.bigbtn.navy{background:var(--navy);box-shadow:0 6px 0 #0f1830}
+.bigbtn.gold{background:var(--gold);color:#3b2a00;box-shadow:0 6px 0 #b9851a}
+.center{text-align:center}.mt{margin-top:16px}
+.hint{font-size:1.05rem;color:#7a6b5b}
+.toast{margin:14px auto 0;max-width:1180px;background:#fff4d6;border:3px dashed var(--gold);border-radius:16px;padding:10px 16px;text-align:center;font-size:1.2rem;font-weight:700;color:#5a4300;min-height:54px}
+/* ---------- kelime avı ---------- */
+.ws{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.grid{display:grid;gap:4px;user-select:none;touch-action:none;background:#f6efe4;padding:10px;border-radius:18px}
+.cell{width:clamp(34px,4.6vw,52px);height:clamp(34px,4.6vw,52px);display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;font-weight:800;font-size:clamp(1.2rem,2.3vw,1.75rem);color:var(--navy);transition:background .12s,transform .12s}
+.cell.sel{background:var(--gold);color:#3b2a00;transform:scale(1.06)}
+.cell.start{box-shadow:0 0 0 4px var(--red) inset}
+.cell.found{color:#fff}
+.words{display:flex;flex-direction:column;gap:8px}
+.word{background:#f8f2e8;border:3px solid #eadcc6;border-radius:14px;padding:6px 12px;font-size:1.15rem}
+.word b{font-size:1.3rem;letter-spacing:1px;color:var(--navy)}
+.word small{display:block;color:#6b5f52;font-weight:600;font-size:.98rem;line-height:1.2}
+.word.done{background:#dcfce7;border-color:var(--green)}
+.word.done b{text-decoration:line-through;color:#14532d}
+/* ---------- boşluk doldurma ---------- */
+.sent{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800;line-height:1.35;color:var(--navy);text-align:center;margin:18px 0 26px}
+.blank{display:inline-block;min-width:200px;border-bottom:5px dashed var(--red);color:var(--red);padding:0 10px;transition:.2s}
+.blank.ok{border-bottom:5px solid var(--green);color:var(--green)}
+.blank.no{border-bottom:5px solid var(--wrong);color:var(--wrong)}
+.chips{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.chip{background:#fff7e6;border:3px solid var(--gold);border-radius:18px;padding:12px 24px;font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:800;box-shadow:0 5px 0 #d9a52c;color:var(--ink);transition:.12s}
+.chip:hover:not(:disabled){transform:translateY(-3px)}
+.chip.ok{background:#dcfce7;border-color:var(--green);box-shadow:0 5px 0 #0f7a36}
+.chip.no{background:#fee2e2;border-color:var(--wrong);box-shadow:0 5px 0 #a11a1a}
+.chip:disabled{cursor:default}
+.progress{height:14px;background:#f1e7d8;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .3s}
+.fb{margin-top:18px;border-radius:16px;padding:10px 16px;font-size:1.25rem;font-weight:700;text-align:center;display:none}
+.fb.ok{display:block;background:#dcfce7;color:#14532d}
+.fb.no{display:block;background:#fee2e2;color:#7f1d1d}
+/* ---------- eşleştirme ---------- */
+.sets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.setbtn{background:#f6efe4;border:3px solid transparent;border-radius:12px;padding:6px 14px;font-weight:800;font-size:1.05rem;color:#6b5f52}
+.setbtn.on{background:var(--navy);color:#fff}
+.setbtn.done:after{content:" ✔";color:var(--green)}
+.setbtn.on.done:after{color:#86efac}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h4{text-align:center;font-size:1.25rem;color:#8a7a68}
+.mcard{background:#f8f2e8;border:3px solid #eadcc6;border-radius:16px;padding:12px 16px;font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700;text-align:left;color:var(--ink);display:flex;align-items:center;gap:10px;min-height:66px;transition:.15s}
+.mcard:hover:not(:disabled){border-color:var(--navy);background:#fff}
+.mcard.pick{border-color:var(--gold);background:#fff4d6;transform:scale(1.02)}
+.mcard.bad{border-color:var(--wrong);background:#fee2e2;animation:shake .35s}
+.mcard.ok{color:#fff;border-color:transparent}
+.mcard .tag{flex:0 0 34px;height:34px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:800;visibility:hidden}
+.mcard.ok .tag{visibility:visible}
+.mcard:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* ---------- bitiş ---------- */
+.stars{font-size:4.5rem;letter-spacing:8px;margin:10px 0}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+footer{text-align:center;color:#9a8b78;font-size:.95rem;margin-top:22px}
+@media (max-width:900px){.modes{grid-template-columns:1fr}.ws{grid-template-columns:1fr}.match{gap:12px}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ================= ANA MENÜ ================= -->
+<section class="screen active" id="home">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Millî Mücadele</h1><small>4. Sınıf Sosyal Bilgiler</small></div></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶ Tam Ekran</button> <button class="tbtn" id="sndBtn" onclick="toggleSound()">🔊 Ses Açık</button></div>
+  </div>
+  <div class="hero">
+    <h2>Bulmaca Etkinlikleri</h2>
+    <p>Harfleri bul, boşlukları doldur, eşleri birleştir. Kurtuluş destanımızı oynayarak öğren!</p>
+  </div>
+  <div class="modes">
+    <button class="mode" onclick="startWS()">
+      <div class="ic">🔤</div><h3>1. Harf Bulmaca</h3>
+      <p>Harflerin arasına gizlenmiş Millî Mücadele kelimelerini bul. İlk ve son harfe dokun ya da parmağınla kaydır.</p>
+      <span class="go">Başla ▶</span>
+    </button>
+    <button class="mode" onclick="startFill()">
+      <div class="ic">✍️</div><h3>2. Boşluk Doldurma</h3>
+      <p>Cümledeki boşluğa gelecek doğru kelimeyi seç. İlk denemede bilirsen 10 puan!</p>
+      <span class="go">Başla ▶</span>
+    </button>
+    <button class="mode" onclick="startMatch()">
+      <div class="ic">🔗</div><h3>3. Eşleştirme</h3>
+      <p>Soldaki kartı sağdaki eşiyle birleştir: kahramanlar, tarihler, cepheler ve kavramlar.</p>
+      <span class="go">Başla ▶</span>
+    </button>
+  </div>
+  <div class="namebox">
+    <label for="pname">👤 Adın (isteğe bağlı):</label>
+    <input id="pname" maxlength="24" placeholder="Örn. Ayşe ya da 4/A">
+    <span class="hint">Sonuç ekranında adın yazılır.</span>
+  </div>
+  <footer>Konular: Mondros, işgaller, Samsun’dan Ankara’ya, TBMM, cepheler, Sakarya, Büyük Taarruz, Mudanya, Lozan, Cumhuriyet, Millî Mücadele kahramanları</footer>
+</section>
+
+<!-- ================= HARF BULMACA ================= -->
+<section class="screen" id="ws">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Harf Bulmaca</h1><small>Kelimeler soldan sağa, yukarıdan aşağıya ya da çapraz gizli</small></div></div>
+    <div class="stats"><div class="stat">Bulunan: <span id="wsFound">0/8</span></div><div class="stat">⏱ <span id="wsTime">0:00</span></div></div>
+    <div><button class="tbtn" onclick="newWS()">🔄 Yeni Bulmaca</button> <button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="goHome()">🏠 Menü</button></div>
+  </div>
+  <div class="panel">
+    <div class="ws">
+      <div class="grid" id="grid"></div>
+      <div><p class="hint" style="margin-bottom:8px">Bulman gereken kelimeler:</p><div class="words" id="wordList"></div></div>
+    </div>
+  </div>
+  <div class="toast" id="wsToast">👆 Kelimenin ilk harfine, sonra son harfine dokun. Ya da parmağını harflerin üzerinde kaydır.</div>
+</section>
+
+<!-- ================= BOŞLUK DOLDURMA ================= -->
+<section class="screen" id="fill">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Boşluk Doldurma</h1><small id="fillCount"></small></div></div>
+    <div class="stats"><div class="stat">Puan: <span id="fillScore">0</span></div><div class="stat">✅ <span id="fillRight">0</span> · ❌ <span id="fillWrong">0</span></div></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="goHome()">🏠 Menü</button></div>
+  </div>
+  <div class="panel">
+    <div class="progress"><div id="fillBar" style="width:0%"></div></div>
+    <div class="sent" id="sent"></div>
+    <div class="chips" id="chips"></div>
+    <div class="fb" id="fillFb"></div>
+    <div class="center mt"><button class="bigbtn navy" id="fillNext" style="display:none" onclick="fillNext()">Sonraki Cümle ▶</button></div>
+  </div>
+</section>
+
+<!-- ================= EŞLEŞTİRME ================= -->
+<section class="screen" id="match">
+  <div class="topbar">
+    <div class="brand"><div class="flag"><i></i></div><div><h1>Eşleştirme</h1><small id="matchTitle"></small></div></div>
+    <div class="stats"><div class="stat">Puan: <span id="mScore">0</span></div><div class="stat">❌ Hata: <span id="mErr">0</span></div></div>
+    <div><button class="tbtn" onclick="toggleFS()">⛶</button> <button class="tbtn" onclick="goHome()">🏠 Menü</button></div>
+  </div>
+  <div class="panel">
+    <div class="sets" id="sets"></div>
+    <div class="match">
+      <div class="col" id="colL"></div>
+      <div class="col" id="colR"></div>
+    </div>
+    <div class="fb" id="mFb"></div>
+    <div class="center mt"><button class="bigbtn navy" id="mNext" style="display:none" onclick="nextSet()">Sonraki Bölüm ▶</button></div>
+  </div>
+</section>
+
+<!-- ================= BİTİŞ ================= -->
+<section class="screen" id="end">
+  <div class="center" style="max-width:900px;margin:40px auto">
+    <div style="font-size:4rem">🏆</div>
+    <h2 style="font-size:3rem;color:var(--red)" id="endTitle">Tebrikler!</h2>
+    <div class="stars" id="endStars"></div>
+    <p style="font-size:1.6rem;font-weight:800;color:var(--navy)" id="endSub"></p>
+    <p style="font-size:1.25rem;font-weight:700;color:#5b5045;margin:18px auto 26px;max-width:760px">“Bağımsızlık; birlik, beraberlik ve fedakârlıkla kazanılır.”</p>
+    <button class="bigbtn" id="endAgain">🔄 Tekrar Oyna</button>
+    <button class="bigbtn navy" onclick="goHome()">🏠 Ana Menü</button>
+  </div>
+</section>
+
+<script>
+/* =========================================================
+   VERİLER
+   ========================================================= */
+const WORDS = [
+ {w:"SAMSUN", h:"19 Mayıs 1919’da Mustafa Kemal’in çıktığı şehir"},
+ {w:"AMASYA", h:"“Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.” genelgesi"},
+ {w:"ERZURUM", h:"“Vatan bir bütündür.” kararının alındığı kongre"},
+ {w:"SİVAS", h:"Direniş derneklerinin birleştiği kongre"},
+ {w:"ANKARA", h:"Millî Mücadele’nin merkezi ve başkentimiz"},
+ {w:"TBMM", h:"23 Nisan 1920’de açılan meclisimiz"},
+ {w:"SAKARYA", h:"22 gün 22 gece süren meydan muharebesi"},
+ {w:"İNÖNÜ", h:"Düzenli ordumuzun ilk zaferi"},
+ {w:"KOCATEPE", h:"Büyük Taarruz emrinin verildiği yer"},
+ {w:"İZMİR", h:"9 Eylül 1922’de ordumuzun girdiği şehir"},
+ {w:"MUDANYA", h:"Silahların sustuğu ateşkes antlaşması"},
+ {w:"LOZAN", h:"Bağımsızlığımızın dünyaya kabul ettirildiği barış antlaşması"},
+ {w:"MONDROS", h:"Ordumuzun silahlarının alındığı ateşkes antlaşması"},
+ {w:"SEVR", h:"TBMM’nin tanımadığı, hiç uygulanamayan antlaşma"},
+ {w:"GÜMRÜ", h:"Doğu Cephesi’ni kapatan antlaşma"},
+ {w:"GAZİ", h:"Sakarya’dan sonra Mustafa Kemal’e verilen unvan"},
+ {w:"MAREŞAL", h:"Sakarya’dan sonra Mustafa Kemal’e verilen rütbe"},
+ {w:"CUMHURİYET", h:"29 Ekim 1923’te ilan edilen yönetim şekli"},
+ {w:"İSTİKLAL", h:"Bağımsızlık demektir; marşımızın adı"},
+ {w:"KONGRE", h:"Karar almak için yapılan büyük toplantı"},
+ {w:"CEPHE", h:"Savaşın yapıldığı, iki ordunun karşılaştığı bölge"},
+ {w:"KAĞNI", h:"Cepheye cephane taşınan öküz arabası"},
+ {w:"ŞEHİT", h:"Vatanı uğruna canını feda eden kişi"},
+ {w:"TAARRUZ", h:"Düşmana karşı yapılan büyük saldırı"},
+ {w:"İŞGAL", h:"Toprakların başka devletçe zorla ele geçirilmesi"},
+ {w:"ATEŞKES", h:"Savaşan tarafların silahları bırakması"}
+];
+
+const FILL = [
+ {s:"Mustafa Kemal, Bandırma Vapuru ile 19 Mayıs 1919’da ___ şehrine ulaştı.", a:"Samsun", d:["İzmir","Sivas"]},
+ {s:"Millî Mücadele’nin parolası “Ya istiklâl ya ___!” idi.", a:"ölüm", d:["zafer","barış"]},
+ {s:"“Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.” sözü ___ Genelgesi’nde yer alır.", a:"Amasya", d:["Erzurum","Sivas"]},
+ {s:"Erzurum Kongresi’nde “Vatan bir ___, parçalanamaz.” kararı alındı.", a:"bütündür", d:["şehirdir","ordudur"]},
+ {s:"Sivas Kongresi’nde yurttaki bütün direniş ___ tek çatı altında birleştirildi.", a:"dernekleri", d:["orduları","okulları"]},
+ {s:"Türkiye Büyük Millet Meclisi 23 Nisan 1920’de ___ şehrinde açıldı.", a:"Ankara", d:["İstanbul","Samsun"]},
+ {s:"İşgallere karşı halkın kendiliğinden kurduğu gönüllü birliklere ___ denir.", a:"Kuva-yı Millîye", d:["Tekâlif-i Millîye","Temsil Heyeti"]},
+ {s:"İzmir’in işgalinde düşmana ilk kurşunu gazeteci ___ sıktı.", a:"Hasan Tahsin", d:["Sütçü İmam","Şahin Bey"]},
+ {s:"Mondros Ateşkes Antlaşması ile ordumuzun ___ elinden alındı.", a:"silahları", d:["bayrakları","şehirleri"]},
+ {s:"Doğu Cephesi’nde ___ karşı savaşıldı.", a:"Ermenilere", d:["Fransızlara","Yunanlılara"]},
+ {s:"Doğu Cephesi’nin komutanı ___ idi.", a:"Kâzım Karabekir", d:["İsmet Paşa","Fevzi Paşa"]},
+ {s:"Güney Cephesi’nde Maraş, Antep ve Urfa’yı işgal eden ___ karşı savaşıldı.", a:"Fransızlara", d:["Ermenilere","Yunanlılara"]},
+ {s:"Batı Cephesi’nde ___ karşı savaşıldı.", a:"Yunanlılara", d:["Fransızlara","Ermenilere"]},
+ {s:"Halkın kahramanca direnişi nedeniyle Antep’e ___ unvanı verildi.", a:"Gazi", d:["Şanlı","Kahraman"]},
+ {s:"Fransızlara karşı direnen Urfa’ya ___ unvanı verildi.", a:"Şanlı", d:["Gazi","Kahraman"]},
+ {s:"Maraş’ta Fransızlara ilk kurşunu ___ sıktı.", a:"Sütçü İmam", d:["Hasan Tahsin","Ali Saip Bey"]},
+ {s:"Düzenli ordumuzun kazandığı ilk zafer ___ Savaşı’dır.", a:"I. İnönü", d:["Sakarya","Kütahya-Eskişehir"]},
+ {s:"Ordunun ihtiyaçları için halktan yardım istenen emirlere ___ emirleri denir.", a:"Tekâlif-i Millîye", d:["Kuva-yı Millîye","Amasya"]},
+ {s:"Tekâlif-i Millîye emirleriyle her aile orduya bir kat çamaşır, bir çift çorap ve ___ verdi.", a:"çarık", d:["altın","top"]},
+ {s:"Sakarya Meydan Muharebesi ___ sürdü.", a:"22 gün 22 gece", d:["3 gün 3 gece","10 gün 10 gece"]},
+ {s:"Sakarya zaferinden sonra Mustafa Kemal Paşa’ya mareşal rütbesi ve ___ unvanı verildi.", a:"Gazi", d:["Kahraman","Şanlı"]},
+ {s:"Büyük Taarruz 26 Ağustos 1922’de Afyonkarahisar’daki ___ mevkisinden başladı.", a:"Kocatepe", d:["Çanakkale","Havza"]},
+ {s:"30 Ağustos her yıl ___ Bayramı olarak kutlanır.", a:"Zafer", d:["Cumhuriyet","Çocuk"]},
+ {s:"“Ordular! İlk hedefiniz ___’dir. İleri!”", a:"Akdeniz", d:["Karadeniz","Ege"]},
+ {s:"Ordumuz 9 Eylül 1922’de düşmandan kurtararak ___ şehrine girdi.", a:"İzmir", d:["Bursa","Sivas"]},
+ {s:"Silahların sustuğu ve İstanbul’un savaşmadan kurtarıldığı antlaşma ___ Ateşkes Antlaşması’dır.", a:"Mudanya", d:["Mondros","Gümrü"]},
+ {s:"TBMM’nin tanımadığı ve hiçbir zaman uygulanamayan antlaşma ___ Antlaşması’dır.", a:"Sevr", d:["Lozan","Gümrü"]},
+ {s:"Lozan Barış Antlaşması’nda Türk heyetine ___ başkanlık etti.", a:"İsmet Paşa", d:["Fevzi Paşa","Kâzım Karabekir"]},
+ {s:"Cumhuriyet ___ tarihinde ilan edildi.", a:"29 Ekim 1923", d:["23 Nisan 1920","30 Ağustos 1922"]},
+ {s:"İstiklal Marşı’nı ___ yazdı.", a:"Mehmet Âkif Ersoy", d:["Hasan Tahsin","Ali Saip Bey"]},
+ {s:"Kara Fatma, savaştan sonra kendisine bağlanan maaşı ___ kurumuna bağışladı.", a:"Kızılay", d:["Yeşilay","Çocuk Esirgeme"]},
+ {s:"Kağnıyla cephane taşırken yavrusuyla birlikte donarak şehit olan kahramanımızın adı ___.", a:"Şerife Bacı", d:["Kara Fatma","Halime Çavuş"]}
+];
+
+const SETS = [
+ {t:"Kahramanlar ve Yaptıkları", L:"Kahraman", R:"Ne yaptı?", p:[
+   ["Hasan Tahsin","İzmir’de düşmana ilk kurşunu sıktı"],
+   ["Sütçü İmam","Maraş’ta Fransızlara ilk kurşunu sıktı"],
+   ["Şahin Bey","Kilis–Antep yolunda düşman yardımını engelledi"],
+   ["Ali Saip Bey","Urfa’nın kurtuluşunda direnişi yönetti"],
+   ["Kara Fatma","Maaşını Kızılay’a bağışladı"],
+   ["Mehmet Âkif Ersoy","İstiklal Marşı’nı yazdı"]]},
+ {t:"Komutanlar ve Cephe Gerisi", L:"Kahraman", R:"Görevi / Kahramanlığı", p:[
+   ["Kâzım Karabekir","Doğu Cephesi komutanı"],
+   ["İsmet Paşa","Lozan’da Türk heyetinin başkanı"],
+   ["Fevzi Paşa","Genelkurmay Başkanı, savaşları planladı"],
+   ["Yörük Ali Efe","Aydın’da ilk Kuva-yı Millîye birliğini kurdu"],
+   ["Halime Çavuş","Erkek kılığına girip cephane taşıdı"],
+   ["Şerife Bacı","Kağnıyla cephane taşırken donarak şehit oldu"]]},
+ {t:"Olaylar ve Tarihler", L:"Olay", R:"Tarih", p:[
+   ["Mondros Ateşkes Antlaşması","30 Ekim 1918"],
+   ["Mustafa Kemal’in Samsun’a çıkışı","19 Mayıs 1919"],
+   ["TBMM’nin açılışı","23 Nisan 1920"],
+   ["Başkomutanlık Meydan Muharebesi","30 Ağustos 1922"],
+   ["Lozan Barış Antlaşması","24 Temmuz 1923"],
+   ["Cumhuriyetin ilanı","29 Ekim 1923"]]},
+ {t:"Cepheler ve Şehirlerimiz", L:"Cephe / Şehir", R:"Eşi", p:[
+   ["Doğu Cephesi","Ermenilere karşı savaşıldı"],
+   ["Güney Cephesi","Fransızlara karşı savaşıldı"],
+   ["Batı Cephesi","Yunanlılara karşı savaşıldı"],
+   ["Antep","Gazi unvanı verildi"],
+   ["Urfa","Şanlı unvanı verildi"],
+   ["Maraş","Kahraman unvanı verildi"]]},
+ {t:"Kongreler ve Antlaşmalar", L:"Toplantı / Antlaşma", R:"Önemi", p:[
+   ["Amasya Genelgesi","Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır."],
+   ["Erzurum Kongresi","Vatan bir bütündür, parçalanamaz."],
+   ["Sivas Kongresi","Direniş dernekleri tek çatı altında birleşti."],
+   ["Sevr Antlaşması","TBMM tanımadı, hiç uygulanamadı."],
+   ["Gümrü Antlaşması","TBMM’nin ilk siyasi başarısı"],
+   ["Mudanya Ateşkes Antlaşması","Silahlar sustu, İstanbul savaşmadan alındı."]]},
+ {t:"Kavramlar", L:"Kavram", R:"Anlamı", p:[
+   ["Ateşkes","Savaşan tarafların silahları bir süre bırakması"],
+   ["İşgal","Toprakların başka devletin askerlerince zorla alınması"],
+   ["Cephe","İki ordunun karşı karşıya geldiği bölge"],
+   ["Taarruz","Düşmana karşı yapılan büyük saldırı"],
+   ["Gazi","Savaşta yararlık göstermiş, sağ kalmış kahraman"],
+   ["Şehit","Vatanı uğruna canını feda eden kişi"]]}
+];
+
+/* =========================================================
+   ORTAK
+   ========================================================= */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PALETTE=["#c1121f","#1d4ed8","#15a34a","#d97706","#7c3aed","#0891b2","#db2777","#4d7c0f","#b45309","#0f766e"];
+let sound=true;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0);}
+function goHome(){stopWSTimer();show("home");}
+function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
+function toggleSound(){sound=!sound;$("sndBtn").textContent=sound?"🔊 Ses Açık":"🔇 Ses Kapalı";}
+let actx=null;
+function tone(fs,dur=.14,type="triangle",vol=.18){ if(!sound)return; try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();let t=actx.currentTime;fs.forEach(f=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+dur);t+=dur*.9;});}catch(e){} }
+const sOK=()=>tone([523,659,784]), sNo=()=>tone([300,220],.2,"sawtooth",.09), sClick=()=>tone([620],.05,"square",.05), sWin=()=>tone([523,659,784,1047,784,1047],.17);
+function playerName(){return ($("pname").value||"").trim();}
+
+function finish(title,sub,stars,again){
+  const n=playerName();
+  $("endTitle").textContent = n ? `Tebrikler ${n}!` : "Tebrikler!";
+  $("endStars").textContent = "⭐".repeat(stars)+"☆".repeat(3-stars);
+  $("endSub").innerHTML = `${esc(title)}<br><span style="font-size:1.25rem;color:#6b5f52">${sub}</span>`;
+  $("endAgain").onclick = again;
+  show("end"); sWin(); confetti();
+}
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const P=Array.from({length:170},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,s:6+Math.random()*8,v:2+Math.random()*4,r:Math.random()*6,col:["#c1121f","#ffffff","#f2b632","#1d4ed8"][Math.floor(Math.random()*4)]}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((f+p.r*20)/20);p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});if(++f<250)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+/* =========================================================
+   1) HARF BULMACA (KELİME AVI)
+   ========================================================= */
+const N=12, WS_COUNT=8, ALPHA="ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+const DIRS=[[0,1],[1,0],[1,1]];      // sağa, aşağı, çapraz (4. sınıf için ters yön yok)
+let grid=[], placed=[], foundCount=0, wsStart=null, wsSec=0, wsInt=null, dragFrom=null, dragMoved=false, pendingTap=null, colorIdx=0;
+
+function startWS(){show("ws");newWS();}
+function newWS(){
+  let ok=false;
+  for(let attempt=0;attempt<50&&!ok;attempt++){
+    grid=Array.from({length:N},()=>Array(N).fill(null)); placed=[];
+    const pick=shuffle(WORDS).filter(w=>w.w.length<=N);
+    for(const item of pick){
+      if(placed.length>=WS_COUNT)break;
+      const L=[...item.w];
+      for(let t=0;t<200;t++){
+        const [dr,dc]=DIRS[Math.floor(Math.random()*DIRS.length)];
+        const r=Math.floor(Math.random()*(N-(dr?L.length-1:0))), c=Math.floor(Math.random()*(N-(dc?L.length-1:0)));
+        let fits=true;
+        for(let i=0;i<L.length;i++){const g=grid[r+dr*i][c+dc*i]; if(g&&g!==L[i]){fits=false;break;}}
+        if(fits){ const cells=[]; L.forEach((ch,i)=>{grid[r+dr*i][c+dc*i]=ch;cells.push([r+dr*i,c+dc*i]);}); placed.push({...item,cells,found:false}); break; }
+      }
+    }
+    ok=placed.length===WS_COUNT;
+  }
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(!grid[r][c]) grid[r][c]=ALPHA[Math.floor(Math.random()*ALPHA.length)];
+  foundCount=0; colorIdx=0; pendingTap=null;
+  // kelime listesi alfabetik değil, bulmacadaki gibi karışık; uzunluğa göre sırala
+  placed.sort((a,b)=>a.w.localeCompare(b.w,"tr"));
+  renderGrid(); renderWords();
+  $("wsToast").textContent="👆 Kelimenin ilk harfine, sonra son harfine dokun. Ya da parmağını harflerin üzerinde kaydır.";
+  stopWSTimer(); wsSec=0; $("wsTime").textContent="0:00";
+  wsInt=setInterval(()=>{wsSec++;$("wsTime").textContent=fmt(wsSec);},1000);
+}
+function stopWSTimer(){if(wsInt){clearInterval(wsInt);wsInt=null;}}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function renderGrid(){
+  const g=$("grid"); g.style.gridTemplateColumns=`repeat(${N},auto)`; g.innerHTML="";
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const d=document.createElement("div"); d.className="cell"; d.textContent=grid[r][c]; d.dataset.r=r; d.dataset.c=c; g.appendChild(d);
+  }
+}
+function renderWords(){
+  $("wordList").innerHTML=placed.map((p,i)=>`<div class="word${p.found?" done":""}" id="w${i}"><b>${p.w}</b><small>${esc(p.h)}</small></div>`).join("");
+  $("wsFound").textContent=`${foundCount}/${placed.length}`;
+}
+const cellEl=(r,c)=>$("grid").children[r*N+c];
+function lineCells(a,b){
+  const dr=b[0]-a[0], dc=b[1]-a[1];
+  if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc))) return null;
+  const n=Math.max(Math.abs(dr),Math.abs(dc)), sr=Math.sign(dr), sc=Math.sign(dc), out=[];
+  for(let i=0;i<=n;i++) out.push([a[0]+sr*i,a[1]+sc*i]);
+  return out;
+}
+function clearSel(){document.querySelectorAll(".cell.sel,.cell.start").forEach(e=>e.classList.remove("sel","start"));}
+function paintSel(cells){clearSel(); cells&&cells.forEach(([r,c])=>cellEl(r,c).classList.add("sel"));}
+function cellFromPoint(x,y){const e=document.elementFromPoint(x,y); return e&&e.classList.contains("cell")?[+e.dataset.r,+e.dataset.c]:null;}
+const gridEl=document.getElementById("grid");
+gridEl.addEventListener("pointerdown",e=>{
+  const p=cellFromPoint(e.clientX,e.clientY); if(!p)return;
+  e.preventDefault(); dragFrom=p; dragMoved=false;
+  if(!pendingTap) paintSel([p]);
+});
+gridEl.addEventListener("pointermove",e=>{
+  if(!dragFrom)return;
+  const p=cellFromPoint(e.clientX,e.clientY); if(!p)return;
+  if(p[0]!==dragFrom[0]||p[1]!==dragFrom[1]){ dragMoved=true; pendingTap=null; const l=lineCells(dragFrom,p); if(l) paintSel(l); }
+});
+window.addEventListener("pointerup",e=>{
+  if(!dragFrom)return;
+  const p=cellFromPoint(e.clientX,e.clientY)||dragFrom;
+  if(dragMoved){ checkSel(lineCells(dragFrom,p)); }
+  else{
+    // dokun-dokun seçimi
+    if(!pendingTap){ pendingTap=p; clearSel(); const el=cellEl(p[0],p[1]); el.classList.add("sel","start"); sClick(); }
+    else if(pendingTap[0]===p[0]&&pendingTap[1]===p[1]){ pendingTap=null; clearSel(); }
+    else { const l=lineCells(pendingTap,p); pendingTap=null; if(l){paintSel(l); setTimeout(()=>checkSel(l),120);} else {clearSel(); $("wsToast").textContent="↔️ Kelimeler düz bir çizgi üzerinde: yatay, dikey ya da çapraz.";} }
+  }
+  dragFrom=null;
+});
+function checkSel(cells){
+  if(!cells){clearSel();return;}
+  const key=cells.map(([r,c])=>r+","+c).join("|"), rev=[...cells].reverse().map(([r,c])=>r+","+c).join("|");
+  const idx=placed.findIndex(p=>!p.found&&(p.cells.map(([r,c])=>r+","+c).join("|")===key||p.cells.map(([r,c])=>r+","+c).join("|")===rev));
+  clearSel();
+  if(idx>-1){
+    const p=placed[idx]; p.found=true; foundCount++;
+    const col=PALETTE[colorIdx++%PALETTE.length];
+    p.cells.forEach(([r,c])=>{const e=cellEl(r,c); e.classList.add("found"); e.style.background=col;});
+    renderWords(); sOK();
+    $("wsToast").innerHTML=`✅ <b>${p.w}</b> — ${esc(p.h)}`;
+    if(foundCount===placed.length){
+      stopWSTimer();
+      const stars=wsSec<=240?3:wsSec<=420?2:1;
+      setTimeout(()=>finish("Harf bulmacadaki bütün kelimeleri buldun!",`Süren: ${fmt(wsSec)}`,stars,startWS),700);
+    }
+  } else if(cells.length>1){ sNo(); $("wsToast").textContent="🤔 Bu bir kelime değil ya da listede yok. Tekrar dene!"; }
+}
+
+/* =========================================================
+   2) BOŞLUK DOLDURMA
+   ========================================================= */
+const FILL_COUNT=15;
+let fillDeck=[], fIdx=0, fScore=0, fRight=0, fWrong=0, fTries=0, fDone=false;
+function startFill(){
+  fillDeck=shuffle(FILL).slice(0,FILL_COUNT); fIdx=0; fScore=0; fRight=0; fWrong=0;
+  show("fill"); fillLoad();
+}
+function fillLoad(){
+  const q=fillDeck[fIdx]; fTries=0; fDone=false;
+  $("fillCount").textContent=`Cümle ${fIdx+1} / ${fillDeck.length}`;
+  $("fillBar").style.width=(fIdx/fillDeck.length*100)+"%";
+  $("sent").innerHTML=esc(q.s).replace("___",`<span class="blank" id="blank">&nbsp;?&nbsp;</span>`);
+  $("chips").innerHTML="";
+  shuffle([q.a,...q.d]).forEach(opt=>{
+    const b=document.createElement("button"); b.className="chip"; b.textContent=opt;
+    b.onclick=()=>fillPick(b,opt); $("chips").appendChild(b);
+  });
+  $("fillFb").className="fb"; $("fillNext").style.display="none";
+  updFillStats();
+}
+function fillPick(btn,opt){
+  if(fDone)return; const q=fillDeck[fIdx]; fTries++;
+  if(opt===q.a){
+    fDone=true; btn.classList.add("ok");
+    const pts=fTries===1?10:fTries===2?5:0; fScore+=pts; if(fTries===1)fRight++;
+    $("blank").textContent=q.a; $("blank").className="blank ok";
+    $("fillFb").className="fb ok"; $("fillFb").textContent= fTries===1?`✅ Harika! +${pts} puan`: `✅ Doğru! ${pts?"+"+pts+" puan":"Bir dahakine ilk seferde bulursun!"}`;
+    [...$("chips").children].forEach(b=>b.disabled=true);
+    sOK(); $("fillNext").textContent= fIdx+1>=fillDeck.length?"Sonucu Gör 🏆":"Sonraki Cümle ▶"; $("fillNext").style.display="";
+  } else {
+    btn.classList.add("no"); btn.disabled=true; if(fTries===1)fWrong++;
+    $("blank").textContent=opt; $("blank").className="blank no";
+    $("fillFb").className="fb no"; $("fillFb").textContent="❌ Olmadı, bir daha dene!"; sNo();
+  }
+  updFillStats();
+}
+function updFillStats(){$("fillScore").textContent=fScore;$("fillRight").textContent=fRight;$("fillWrong").textContent=fWrong;}
+function fillNext(){
+  fIdx++;
+  if(fIdx>=fillDeck.length){
+    $("fillBar").style.width="100%";
+    const max=fillDeck.length*10, stars=fScore>=max*.85?3:fScore>=max*.6?2:1;
+    finish("Boşluk doldurma etkinliğini tamamladın!",`${fScore} / ${max} puan · İlk denemede ${fRight} doğru`,stars,startFill);
+    return;
+  }
+  fillLoad();
+}
+document.addEventListener("keydown",e=>{
+  if(!$("fill").classList.contains("active"))return;
+  const i="123".indexOf(e.key); if(i>-1){const b=$("chips").children[i]; if(b&&!b.disabled)b.click();}
+  if(e.key==="Enter"&&fDone) fillNext();
+});
+
+/* =========================================================
+   3) EŞLEŞTİRME
+   ========================================================= */
+let setIdx=0, setsDone=new Set(), mScore=0, mErr=0, pickL=null, pickR=null, matchedInSet=0, setErr=0;
+function startMatch(){ setIdx=0; setsDone=new Set(); mScore=0; mErr=0; show("match"); renderSetBtns(); loadSet(0); }
+function renderSetBtns(){
+  $("sets").innerHTML=SETS.map((s,i)=>`<button class="setbtn${i===setIdx?" on":""}${setsDone.has(i)?" done":""}" onclick="loadSet(${i})">${i+1}. ${esc(s.t)}</button>`).join("");
+}
+function loadSet(i){
+  setIdx=i; pickL=pickR=null; matchedInSet=0; setErr=0;
+  const s=SETS[i]; renderSetBtns();
+  $("matchTitle").textContent=`Bölüm ${i+1} / ${SETS.length}: ${s.t}`;
+  const L=shuffle(s.p.map((p,k)=>({k,t:p[0]}))), R=shuffle(s.p.map((p,k)=>({k,t:p[1]})));
+  $("colL").innerHTML=`<h4>${esc(s.L)}</h4>`+L.map(o=>`<button class="mcard" data-side="L" data-k="${o.k}"><span class="tag"></span><span>${esc(o.t)}</span></button>`).join("");
+  $("colR").innerHTML=`<h4>${esc(s.R)}</h4>`+R.map(o=>`<button class="mcard" data-side="R" data-k="${o.k}"><span class="tag"></span><span>${esc(o.t)}</span></button>`).join("");
+  document.querySelectorAll(".mcard").forEach(b=>b.onclick=()=>mPick(b));
+  $("mFb").className="fb"; $("mNext").style.display="none";
+  if(setsDone.has(i)){ // tamamlanmış bölüm tekrar açılırsa çözülmüş göster
+    s.p.forEach((_,k)=>markPair(k,false)); matchedInSet=s.p.length;
+    $("mFb").className="fb ok"; $("mFb").textContent="Bu bölümü tamamladın. İstersen başka bir bölüm seç.";
+  }
+  updM();
+}
+function mPick(b){
+  if(b.classList.contains("ok"))return;
+  const side=b.dataset.side;
+  document.querySelectorAll(`.mcard[data-side="${side}"].pick`).forEach(x=>x.classList.remove("pick"));
+  b.classList.add("pick"); sClick();
+  if(side==="L")pickL=b; else pickR=b;
+  if(pickL&&pickR){
+    const a=pickL,c=pickR; pickL=pickR=null;
+    if(a.dataset.k===c.dataset.k){ markPair(+a.dataset.k,true); }
+    else{
+      mErr++; setErr++; sNo();
+      [a,c].forEach(x=>{x.classList.remove("pick");x.classList.add("bad");setTimeout(()=>x.classList.remove("bad"),450);});
+      $("mFb").className="fb no"; $("mFb").textContent="❌ Bunlar eş değil. Tekrar dene!";
+      updM();
+    }
+  }
+}
+function markPair(k,scored){
+  const col=PALETTE[k%PALETTE.length];
+  document.querySelectorAll(`.mcard[data-k="${k}"]`).forEach(x=>{x.classList.remove("pick");x.classList.add("ok");x.style.background=col;x.disabled=true;x.querySelector(".tag").textContent=k+1;});
+  if(!scored)return;
+  matchedInSet++; mScore+=10; sOK();
+  $("mFb").className="fb ok"; $("mFb").textContent="✅ Doğru eşleştirme! +10 puan";
+  if(matchedInSet===SETS[setIdx].p.length){
+    setsDone.add(setIdx); renderSetBtns();
+    $("mFb").textContent= setErr===0?"🎯 Hiç hata yapmadan bölümü bitirdin!":"🎉 Bölüm tamamlandı!";
+    const allDone=setsDone.size===SETS.length;
+    $("mNext").textContent= allDone?"Sonucu Gör 🏆":"Sonraki Bölüm ▶"; $("mNext").style.display="";
+  }
+  updM();
+}
+function nextSet(){
+  if(setsDone.size===SETS.length){
+    const stars=mErr<=4?3:mErr<=10?2:1;
+    finish("Bütün eşleştirme bölümlerini tamamladın!",`${mScore} puan · ${mErr} hata`,stars,startMatch); return;
+  }
+  let n=(setIdx+1)%SETS.length; while(setsDone.has(n)) n=(n+1)%SETS.length;
+  loadSet(n);
+}
+function updM(){$("mScore").textContent=mScore;$("mErr").textContent=mErr;}
+</script>
+</body>
+</html>
